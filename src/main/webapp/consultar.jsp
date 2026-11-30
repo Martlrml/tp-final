@@ -99,6 +99,7 @@
 			<div class="acciones">
 				<form action="SvEliminarConsulta" method="post">
 					<input type="hidden" name="id" value="<%=c.getID_Consulta()%>">
+					<input type="hidden" name="telefono" value="<%= request.getParameter("telefono") %>">
 					<button class="boton peligro" type="submit">Eliminar
 						consulta</button>
 				</form>

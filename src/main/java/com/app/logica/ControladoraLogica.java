@@ -19,15 +19,15 @@ public class ControladoraLogica {
 			throw new Exception("La consulta debe tener un nombre.");
 		}
 		// Validación: La consulta debe de tener un numero de telefono
-		if (cliente.getTelefono() == null || cliente.getTelefono().isEmpty()) {
+		if (cliente.getTelefono() == null || cliente.getTelefono().trim().isEmpty()) {
 			throw new Exception("La consulta debe de tner un numero.");
 		}
 		
-		if (consulta.getModelo_Celular() == null || consulta.getModelo_Celular().isEmpty()) {
+		if (consulta.getModelo_Celular() == null || consulta.getModelo_Celular().trim().isEmpty()) {
 			throw new Exception("La consulta debe tener un modelo de celular.");
 		}
 		
-		if (consulta.getDescripcion_Problema() == null || consulta.getDescripcion_Problema().isEmpty()) {
+		if (consulta.getDescripcion_Problema() == null || consulta.getDescripcion_Problema().trim().isEmpty()) {
 			throw new Exception("La  consulta debe de tener una descripcion.");
 		}
 		

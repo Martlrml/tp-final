@@ -24,10 +24,12 @@ public class SvEliminarConsulta extends HttpServlet {
 
 		try {
 			int id = Integer.parseInt(request.getParameter("id"));
+			String telefono = URLEncoder.encode(request.getParameter("telefono"), StandardCharsets.UTF_8);
 
+			
 			controladora.EliminarConsulta(id);
 
-			response.sendRedirect(request.getContextPath() + "/consultar.jsp");
+			response.sendRedirect(request.getContextPath() + "/SvListarConsulta?telefono=" + telefono);
 
 		} catch (NumberFormatException e) {
 			String mensaje = URLEncoder.encode("El ID del artista no es válido.", StandardCharsets.UTF_8);
