@@ -24,8 +24,9 @@
 		<div>
 			<strong>Taller de celulares</strong>
 			<nav>
-				<a href="nueva-consulta.html">Nueva consulta</a> <a href="consultar.html"
-					aria-current="page">Ver mi reparación</a>
+				<a href="index.jsp" aria-current="page">Inicio</a><a
+					href="nueva-consulta.html">Nueva consulta</a><a
+					href="consultar.jsp">Ver mi reparación</a><a href="Bienvenida.jsp">Salir</a>
 			</nav>
 		</div>
 	</header>
@@ -96,17 +97,24 @@
 			</div>
 
 			<div class="acciones">
-
 				<form action="SvEliminarConsulta" method="post">
-
 					<input type="hidden" name="id" value="<%=c.getID_Consulta()%>">
-
 					<button class="boton peligro" type="submit">Eliminar
 						consulta</button>
-
 				</form>
 
+				<%
+				if ("Pendiente".equals(c.getEstado())) {
+				%>
+				<form action="SvEditarConsulta" method="get">
+					<input type="hidden" name="id" value="<%=c.getID_Consulta()%>">
+					<button class="boton editar" type="submit">Editar consulta</button>
+				</form>
+				<%
+				}
+				%>
 			</div>
+
 
 		</article>
 

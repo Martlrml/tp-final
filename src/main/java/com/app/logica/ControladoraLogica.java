@@ -46,6 +46,33 @@ public class ControladoraLogica {
 	    return controlPersis.BuscarConsultasPorCliente(idCliente);
 	}
 	
+	public Consultas BuscarUnaConsulta(int id) {
+		return controlPersis.BuscarConsulta(id);
+	}
+	
+	public void EditarConsulta(Consultas clt)throws Exception {
+		
+		Consultas Csl = controlPersis.BuscarConsulta(clt.getID_Consulta());
+
+		if (Csl == null) {
+			throw new Exception("La consulta no existe.");
+		}
+		
+		if (!"Pendiente".equals(clt.getEstado())) {
+		    throw new Exception("Esta consulta ya no se puede editar.");
+		}
+		
+		if (clt.getModelo_Celular() == null || clt.getModelo_Celular().trim().isEmpty()) {
+			throw new Exception("El celular debe de tener un modelo.");
+		}
+
+		if (clt.getDescripcion_Problema() == null || clt.getDescripcion_Problema().trim().isEmpty()) {
+			throw new Exception("El celular debe de llevar una descripcion.");
+		}
+		
+		controlPersis.EditarConsulta(clt); 
+	}
+	
 	public void EliminarConsulta(int id) throws Exception {
 
 		// Comprobamos que el artista exista.

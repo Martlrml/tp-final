@@ -77,6 +77,28 @@ public class ConsultaJpaController {
 
 	}
 	
+	public void editar(Consultas consulta) {
+		EntityManager em = null;
+		
+		try {
+			em = getEntityManager();
+			// Iniciamos la transacción.
+			em.getTransaction().begin();
+
+			// merge actualiza la consulta en la base de datos.
+			em.merge(consulta);
+
+			// Confirmamos los cambios.
+			em.getTransaction().commit();
+			
+			
+		} finally {
+			if (em != null) {
+				em.close();
+			}
+		}
+	}
+	
 	public void Eliminar(int id) {
 		EntityManager em = null;
 		try {

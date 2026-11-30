@@ -1,0 +1,243 @@
+
+:root {
+    --azul-principal: #2563eb;
+    --azul-hover: #1d4ed8;
+    --azul-claro: #60a5fa;
+    --fondo: #101827;
+    --superficie: #1e293b;
+    --superficie-secundaria: #263449;
+    --borde: #334155;
+    --blanco: #f8fafc;
+    --gris: #94a3b8;
+    --verde: #34d399;
+    --rojo: #f87171;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--blanco);
+}
+
+.contenedor-edicion {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+.tarjeta-edicion {
+    width: 100%;
+    max-width: 600px;
+    padding: 40px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+}
+
+.encabezado {
+    margin-bottom: 30px;
+}
+
+.etiqueta {
+    color: var(--azul-claro);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.encabezado h1 {
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.encabezado p {
+    margin-top: 8px;
+    color: var(--gris);
+    font-size: 14px;
+}
+
+.informacion-consulta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+    background: var(--superficie-secundaria);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.informacion-consulta span:first-child {
+    color: var(--gris);
+}
+
+.informacion-consulta strong {
+    color: var(--blanco);
+}
+
+.estado-pendiente {
+    margin-left: auto;
+    padding: 5px 10px;
+    color: var(--verde);
+    background: rgba(52, 211, 153, 0.12);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 23px;
+}
+
+.grupo-campo label {
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.grupo-campo input,
+.grupo-campo textarea {
+    width: 100%;
+    padding: 14px 15px;
+    color: var(--blanco);
+    background: #111c2e;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.grupo-campo textarea {
+    resize: vertical;
+    min-height: 130px;
+    line-height: 1.5;
+}
+
+.grupo-campo input::placeholder,
+.grupo-campo textarea::placeholder {
+    color: #718096;
+}
+
+.grupo-campo input:focus,
+.grupo-campo textarea:focus {
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+.nota-informativa {
+    padding: 15px;
+    margin-top: 5px;
+    background: rgba(96, 165, 250, 0.08);
+    border-left: 3px solid var(--azul-claro);
+    border-radius: 5px;
+}
+
+.nota-informativa strong {
+    color: var(--azul-claro);
+    font-size: 13px;
+}
+
+.nota-informativa p {
+    margin-top: 5px;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.boton-principal {
+    color: #fff;
+    background: var(--azul-principal);
+    border: 1px solid var(--azul-principal);
+}
+
+.boton-principal:hover {
+    background: var(--azul-hover);
+    border-color: var(--azul-hover);
+}
+
+.boton-secundario {
+    color: #dbeafe;
+    background: var(--superficie-secundaria);
+    border: 1px solid var(--borde);
+}
+
+.boton-secundario:hover {
+    background: #334155;
+}
+
+.mensaje-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    color: var(--rojo);
+    background: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.3);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 25px;
+    color: var(--gris);
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+
+    .tarjeta-edicion {
+        padding: 25px 20px;
+    }
+
+    .encabezado h1 {
+        font-size: 25px;
+    }
+
+    .acciones {
+        flex-direction: column-reverse;
+    }
+
+    .boton {
+        width: 100%;
+    }
+
+}

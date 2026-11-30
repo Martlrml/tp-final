@@ -17,6 +17,7 @@
 			<strong>Panel técnico</strong>
 			<nav>
 				<a href="admin.html" aria-current="page">Consultas</a>
+				<a href="Bienvenida.jsp">Salir</a>
 			</nav>
 		</div>
 	</header>

@@ -78,6 +78,10 @@ public class ControladoraPersistencia {
 		return consultaJpa.BuscarUno(id);
 	}
 
+	public void EditarConsulta(Consultas Consulta) {
+		consultaJpa.editar(Consulta);
+	}
+	
 	public void EliminarConsulta(int id) {
 		consultaJpa.Eliminar(id);
 	}

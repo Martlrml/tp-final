@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="es">
@@ -18,8 +19,9 @@
 			<strong>Taller de celulares</strong>
 			<nav>
 				<a href="index.jsp" aria-current="page">Inicio</a><a
-					href="nueva-consulta.jsp">Nueva consulta</a><a href="consultar.jsp">Ver
-					mi reparación</a><a href="Bienvenida.jsp">Salir</a>
+					href="nueva-consulta.html">Nueva consulta</a><a
+					href="consultar.jsp">Ver mi reparación</a><a 
+					href="Bienvenida.jsp">Salir</a>
 			</nav>
 		</div>
 	</header>
@@ -34,8 +36,8 @@
 					repuestos de calidad y un seguimiento online para que sepas en qué
 					está tu equipo sin tener que llamar.</p>
 				<div class="botones" data-entrada>
-					<a class="boton" href="nueva-consulta.jsp">Hacer una consulta</a> <a
-						class="boton secundario" href="consultar.jsp">Ver mi
+					<a class="boton" href="nueva-consulta.html">Hacer una consulta</a>
+					<a class="boton secundario" href="consultar.jsp">Ver mi
 						reparación</a>
 				</div>
 			</div>
@@ -126,8 +128,8 @@
 			<div class="nota-candado">
 				<svg width="34" height="34" viewBox="0 0 24 24" fill="none"
 					stroke="#9A6A00" stroke-width="2" aria-hidden="true">
-					<rect x="5" y="11" width="14" height="10" rx="2" />
-					<path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                    <rect x="5" y="11" width="14" height="10" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
 				<p>
 					<strong>Candado digital.</strong> Nadie accede al diagnóstico de tu
 					equipo hasta que el técnico lo habilita. Es una forma de cuidar tus
