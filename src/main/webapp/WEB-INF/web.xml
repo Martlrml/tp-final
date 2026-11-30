@@ -9,7 +9,7 @@
 	<!-- Para que las tildes y la ñ lleguen bien desde los formularios -->
 
 	<welcome-file-list>
-		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>Bienvenida.jsp</welcome-file>
 	</welcome-file-list>
 
 	<!-- Los Servlets se registran con @WebServlet, no hace falta declararlos 

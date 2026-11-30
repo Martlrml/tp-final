@@ -1,0 +1,337 @@
+
+/* =====================================
+   BIENVENIDA - SERVICIO TECNICO
+===================================== */
+
+.bienvenida {
+    --bienvenida-acento: #E8A33D;
+
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    padding: 45px 24px 25px;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(40, 130, 105, .25), transparent 35%),
+        radial-gradient(ellipse at 90% 85%, rgba(232, 163, 61, .10), transparent 32%),
+        #082F29;
+    color: #fff;
+}
+
+.bienvenida::before,
+.bienvenida::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.bienvenida::before {
+    width: 430px;
+    height: 430px;
+    top: -230px;
+    right: -100px;
+}
+
+.bienvenida::after {
+    width: 600px;
+    height: 600px;
+    bottom: -430px;
+    left: -220px;
+}
+
+.bienvenida-contenedor {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* MARCA */
+
+.bienvenida-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 65px;
+}
+
+.marca-icono {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--bienvenida-acento);
+    color: #17231F;
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.bienvenida-marca strong,
+.bienvenida-marca span {
+    display: block;
+}
+
+.bienvenida-marca strong {
+    font-family: var(--fuente-titulo);
+    font-size: 1.1rem;
+}
+
+.bienvenida-marca span {
+    color: #B9CEC7;
+    font-size: .8rem;
+}
+
+/* PRESENTACIÓN */
+
+.bienvenida-intro {
+    max-width: 650px;
+    margin-bottom: 38px;
+}
+
+.bienvenida .etiqueta {
+    color: var(--bienvenida-acento);
+    font-size: .76rem;
+    letter-spacing: .16em;
+}
+
+.bienvenida-intro h1 {
+    margin: 10px 0 17px;
+    font-size: clamp(2.7rem, 6vw, 4.4rem);
+    line-height: 1.03;
+    letter-spacing: -.045em;
+    color: #fff;
+}
+
+.bienvenida-intro h1 span {
+    color: var(--bienvenida-acento);
+}
+
+.bienvenida-intro > p {
+    max-width: 510px;
+    color: #C3D4CE;
+    font-size: 1.05rem;
+    line-height: 1.75;
+}
+
+.bienvenida-detalle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    color: #D8E5DF;
+    font-size: .88rem;
+}
+
+.detalle-punto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bienvenida-acento);
+    box-shadow: 0 0 12px rgba(232,163,61,.6);
+}
+
+/* TARJETAS */
+
+.bienvenida .opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 0;
+    text-align: left;
+}
+
+.bienvenida .opcion {
+    min-width: 0;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,.6);
+    border-top: 4px solid var(--bienvenida-acento);
+    border-radius: 17px;
+    background: #FDFEFE;
+    color: #16211E;
+    box-shadow: 0 18px 45px rgba(0,0,0,.16);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.bienvenida .opcion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 50px rgba(0,0,0,.23);
+}
+
+.bienvenida .opcion.dueno {
+    border-top-color: #25856E;
+}
+
+.opcion-icono {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 22px;
+    border-radius: 13px;
+    background: #FFF3DE;
+    color: #95601B;
+}
+
+.opcion-dueno .opcion-icono {
+    background: #E4F2ED;
+    color: #176B57;
+}
+
+.opcion-icono svg {
+    width: 25px;
+    height: 25px;
+}
+
+.bienvenida .opcion-etiqueta {
+    display: block;
+    margin-bottom: 8px;
+    color: #75847E;
+    font-size: .69rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.bienvenida .opcion h2 {
+    margin-bottom: 11px;
+    color: #16211E;
+    font-size: 1.75rem;
+}
+
+.bienvenida .opcion p {
+    color: #63716B;
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+.bienvenida .opcion .boton {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 21px;
+    padding: 12px 17px;
+    border-radius: 9px;
+    background: #0E5A4A;
+    color: #fff;
+    font-size: .94rem;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.bienvenida .opcion .boton:hover {
+    background: #093C32;
+    transform: translateY(-2px);
+}
+
+.bienvenida .opcion .boton span {
+    font-size: 1.25rem;
+}
+
+.opcion-dueno .boton {
+    background: #176B57 !important;
+}
+
+.opcion-dueno .boton:hover {
+    background: #104C3F !important;
+}
+
+/* FORMULARIO DEL DUEÑO */
+
+.bienvenida .opcion label {
+    margin: 19px 0 7px;
+    color: #34443E;
+    font-size: .86rem;
+}
+
+.bienvenida .opcion input {
+    min-height: 47px;
+    padding: 11px 13px;
+    border: 1px solid #CBD5D1;
+    border-radius: 8px;
+    font-size: .9rem;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.bienvenida .opcion input:focus {
+    border-color: #176B57;
+    box-shadow: 0 0 0 3px rgba(23,107,87,.12);
+    outline: none;
+}
+
+.bienvenida .opcion #aviso-clave {
+    min-height: 1.3em;
+    margin: 7px 0 0;
+    color: #B3372B;
+    font-size: .83rem;
+}
+
+.opcion-nota {
+    display: block;
+    margin-top: 17px;
+    color: #89958F;
+    font-size: .78rem;
+    text-align: center;
+}
+
+/* PIE */
+
+.bienvenida-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    color: #AFC4BB;
+    font-size: .78rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .bienvenida {
+        padding: 27px 18px 22px;
+    }
+
+    .bienvenida-marca {
+        margin-bottom: 48px;
+    }
+
+    .bienvenida-intro {
+        margin-bottom: 30px;
+    }
+
+    .bienvenida-intro h1 {
+        font-size: clamp(2.5rem, 11vw, 3.5rem);
+    }
+
+    .bienvenida .opciones {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .bienvenida .opcion {
+        padding: 25px;
+    }
+
+    .bienvenida-footer {
+        flex-direction: column;
+        gap: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bienvenida .opcion,
+    .bienvenida .opcion .boton {
+        transition: none;
+    }
+}

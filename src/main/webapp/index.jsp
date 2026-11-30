@@ -19,7 +19,7 @@
 			<nav>
 				<a href="index.jsp" aria-current="page">Inicio</a><a
 					href="nueva-consulta.jsp">Nueva consulta</a><a href="consultar.jsp">Ver
-					mi reparación</a><a href="bienvenida.jsp">Salir</a>
+					mi reparación</a><a href="Bienvenida.jsp">Salir</a>
 			</nav>
 		</div>
 	</header>
@@ -203,12 +203,12 @@
 			<h2>¿Tu celular tiene un problema?</h2>
 			<p style="margin-inline: auto">Registrá tu consulta en menos de
 				un minuto.</p>
-			<a class="boton" href="nueva-consulta.jsp">Hacer una consulta</a>
+			<a class="boton" href="nueva-consulta.html">Hacer una consulta</a>
 		</div>
 	</section>
 
 	<footer class="pie">Taller de celulares · Proyecto de
 		demostración</footer>
-	<script src="js/Animaciones.js"></script>
+	<script src="Js/Animaciones.js"></script>
 </body>
 </html>
