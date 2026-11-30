@@ -21,49 +21,7 @@ public class ControladoraPersistencia {
 
 	// Este método es el que se usa desde otras capas para crear un ARTISTA
 	public void crearConsultas(Cliente cliente, Consultas consulta) {
-
-	    Cliente clienteEncontrado = BuscarClientePorTelefono(cliente.getTelefono());
-		
-		EntityManager em = clienteJpa.getEntityManager(); // utilizamos lo que tenemos en el clientejpa
-
-		EntityTransaction transaccion = em.getTransaction(); // iniciamos una transaccion, para poder controlar la operacon y cancelarla en cualquer caso
-		
-		try {
-
-			transaccion.begin(); // comenzamos la transaccion
-
-	        if (clienteEncontrado != null) {
-
-	            // Recuperamos el cliente dentro del EntityManager actual
-	            cliente = em.find(Cliente.class, clienteEncontrado.getID_Cliente());
-
-	        } else {
-
-	            // Si no existe, guardamos el cliente nuevo
-	            em.persist(cliente);
-
-	        }
-
-			consulta.setCliente(cliente); // establece la relacion de conculta con el cliente
-
-			em.persist(consulta); // guarda la consulta con el id del cliente asociado
-
-			transaccion.commit(); // confirma los cambios
-
-		} catch (Exception e) {
-
-			if (transaccion.isActive()) {
-				transaccion.rollback(); // se cierra si hay un error
-			}
-
-			throw e;
-
-		} finally {
-
-			em.close();
-
-		}
-
+		clienteJpa.crear(cliente, consulta);
 	}
 
 	public Cliente BuscarClientePorTelefono(String telefono) {

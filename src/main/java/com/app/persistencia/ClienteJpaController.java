@@ -3,9 +3,11 @@ package com.app.persistencia;
 import java.util.List;
 
 import com.app.logica.Cliente;
+import com.app.logica.Consultas;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 
 public class ClienteJpaController {
@@ -27,25 +29,48 @@ public class ClienteJpaController {
 	}
 
 	// Método para guardar un Cliente en la base de datos.
-	public void crear(Cliente cliente) {
-		EntityManager em = null;
+	public void crear(Cliente cliente, Consultas consulta) {
+		
+	    Cliente clienteEncontrado = BuscarTelefono(cliente.getTelefono());
+		
+		EntityManager em = getEntityManager(); // utilizamos lo que tenemos en el clientejpa
+
+		EntityTransaction transaccion = em.getTransaction(); // iniciamos una transaccion, para poder controlar la operacon y cancelarla en cualquer caso
+		
 		try {
-			// Abrimos la conexión (pedimos un empleado).
-			em = getEntityManager();
 
-			// Iniciamos una transacción: empieza la "promesa".
-			em.getTransaction().begin();
+			transaccion.begin(); // comenzamos la transaccion
 
-			// Guardamos el objeto en la base (pero todavía no está confirmado).
-			em.persist(cliente);
+	        if (clienteEncontrado != null) {
 
-			// Confirmamos la transacción: ahora sí el objeto queda guardado.
-			em.getTransaction().commit();
-		} finally {
-			// Cerramos la conexión (el empleado ya no hace falta).
-			if (em != null) {
-				em.close();
+	            // Recuperamos el cliente dentro del EntityManager actual
+	            cliente = em.find(Cliente.class, clienteEncontrado.getID_Cliente());
+
+	        } else {
+
+	            // Si no existe, guardamos el cliente nuevo
+	            em.persist(cliente);
+
+	        }
+
+			consulta.setCliente(cliente); // establece la relacion de conculta con el cliente
+
+			em.persist(consulta); // guarda la consulta con el id del cliente asociado
+
+			transaccion.commit(); // confirma los cambios
+
+		} catch (Exception e) {
+
+			if (transaccion.isActive()) {
+				transaccion.rollback(); // se cierra si hay un error
 			}
+
+			throw e;
+
+		} finally {
+
+			em.close();
+
 		}
 	}
 
