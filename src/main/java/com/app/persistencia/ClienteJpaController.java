@@ -51,15 +51,16 @@ public class ClienteJpaController {
 
 	public Cliente BuscarTelefono(String telefono) {
 
-		EntityManager em = getEntityManager(); 
+		EntityManager em = getEntityManager();
 
 		try {
 
-			List<Cliente> clientes = em       // hacemos un consulta donde el telefono debe ser al que ingreos el cliente
-					.createQuery("SELECT c FROM Cliente c WHERE c.telefono = :telefono", Cliente.class) 
-					.setParameter("telefono", telefono).getResultList(); // el dato que tiene :telefono que es el numero ingresado se lo pasa al "telefono"
+			List<Cliente> clientes = em // hacemos un consulta donde el telefono debe ser al que ingreos el cliente
+					.createQuery("SELECT c FROM Cliente c WHERE c.telefono = :telefono", Cliente.class)
+					.setParameter("telefono", telefono).getResultList(); // el dato que tiene :telefono que es el numero
+																			// ingresado se lo pasa al "telefono"
 // .getResultList() devuelve los cliente en forma de lista 	 
-			
+
 			if (clientes.isEmpty()) {
 				return null;
 			}
@@ -68,6 +69,36 @@ public class ClienteJpaController {
 
 		} finally {
 			em.close();
+		}
+	}
+
+	public Cliente BuscarUno(int id) {
+		EntityManager em = getEntityManager();
+		try {
+			return em.find(Cliente.class, id);
+		} finally {
+			em.close();
+		}
+
+	}
+	
+	public void Eliminar(int id) {
+		EntityManager em = null;
+		try {
+			em = getEntityManager();
+			
+			Cliente Clt = em.find(Cliente.class, id);
+			
+			if (Clt != null) {
+				em.getTransaction().begin();
+				em.remove(Clt);
+				em.getTransaction().commit();
+			}
+			
+		} finally {
+			if (em != null) {
+				em.close();
+			}
 		}
 	}
 

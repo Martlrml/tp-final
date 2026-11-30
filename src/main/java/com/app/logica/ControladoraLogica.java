@@ -1,7 +1,8 @@
 package com.app.logica;
 
-import com.app.persistencia.ControladoraPersistencia;
 import java.util.List;
+
+import com.app.persistencia.ControladoraPersistencia;
 
 public class ControladoraLogica {
 
@@ -45,20 +46,20 @@ public class ControladoraLogica {
 	    return controlPersis.BuscarConsultasPorCliente(idCliente);
 	}
 	
-	/*
-	// LISTAR TODOS LOS ARTISTAS
-	public List<Artista> listarArtistas() {
-		return controlPersis.buscarTodosLosArtistas();
-	}
+	public void EliminarConsulta(int id) throws Exception {
 
-	public Cancion BuscarUnaCancion(int id) {
-		return controlPersis.BuscarCancion(id);
+		// Comprobamos que el artista exista.
+		Consultas Csl = controlPersis.BuscarConsulta(id);
+
+		if (Csl == null) {
+			throw new Exception("La consulta no existe.");
+		}
+
+		controlPersis.EliminarConsulta(id);
 	}
 	
-	public List<Cancion> ListarCanciones() {
-		return controlPersis.BuscarTodasLasCanciones();
-	}
 	
+	/*
 
 	// ----- EDITAR Y ELIMINAR ARTISTA -----
 

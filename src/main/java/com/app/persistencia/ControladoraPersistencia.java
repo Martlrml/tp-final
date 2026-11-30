@@ -11,7 +11,8 @@ import jakarta.persistence.EntityTransaction; // permite confirma como cancelar 
 public class ControladoraPersistencia {
 	// Artista: Creamos una instancia del controlador que sabe cómo hablar con la
 	// base de datos
-	ClienteJpaController clienteJpa = new ClienteJpaController(); // con esto nos permite poder utilizar los metodos JPA de cliente y buscar lo que necesitamos
+	ClienteJpaController clienteJpa = new ClienteJpaController(); // con esto nos permite poder utilizar los metodos JPA
+																	// de cliente y buscar lo que necesitamos
 
 	// Cancion: Creamos una instancia del controlador que sabe cómo hablar con la
 	// base de datos
@@ -21,16 +22,27 @@ public class ControladoraPersistencia {
 	// Este método es el que se usa desde otras capas para crear un ARTISTA
 	public void crearConsultas(Cliente cliente, Consultas consulta) {
 
+	    Cliente clienteEncontrado = BuscarClientePorTelefono(cliente.getTelefono());
+		
 		EntityManager em = clienteJpa.getEntityManager(); // utilizamos lo que tenemos en el clientejpa
 
-		EntityTransaction transaccion = em.getTransaction(); // iniciamos una transaccion, para poder controlar la
-																// operacon y cancelarla en cualquer caso
-
+		EntityTransaction transaccion = em.getTransaction(); // iniciamos una transaccion, para poder controlar la operacon y cancelarla en cualquer caso
+		
 		try {
 
 			transaccion.begin(); // comenzamos la transaccion
 
-			em.persist(cliente); // gurdamos el cliente y obtenemos el id por parte de BD
+	        if (clienteEncontrado != null) {
+
+	            // Recuperamos el cliente dentro del EntityManager actual
+	            cliente = em.find(Cliente.class, clienteEncontrado.getID_Cliente());
+
+	        } else {
+
+	            // Si no existe, guardamos el cliente nuevo
+	            em.persist(cliente);
+
+	        }
 
 			consulta.setCliente(cliente); // establece la relacion de conculta con el cliente
 
@@ -41,7 +53,7 @@ public class ControladoraPersistencia {
 		} catch (Exception e) {
 
 			if (transaccion.isActive()) {
-				transaccion.rollback(); // se cierra si hay un error zzzz
+				transaccion.rollback(); // se cierra si hay un error
 			}
 
 			throw e;
@@ -57,9 +69,17 @@ public class ControladoraPersistencia {
 	public Cliente BuscarClientePorTelefono(String telefono) {
 		return clienteJpa.BuscarTelefono(telefono);
 	}
-	
+
 	public List<Consultas> BuscarConsultasPorCliente(int idCliente) {
 		return consultaJpa.BuscarIdCliente(idCliente);
+	}
+
+	public Consultas BuscarConsulta(int id) {
+		return consultaJpa.BuscarUno(id);
+	}
+
+	public void EliminarConsulta(int id) {
+		consultaJpa.Eliminar(id);
 	}
 
 	/*

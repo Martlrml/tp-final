@@ -66,6 +66,36 @@ public class ConsultaJpaController {
 	        em.close();
 	    }
 	}
+	
+	public Consultas BuscarUno(int id) {
+		EntityManager em = getEntityManager();
+		try {
+			return em.find(Consultas.class, id);
+		} finally {
+			em.close();
+		}
+
+	}
+	
+	public void Eliminar(int id) {
+		EntityManager em = null;
+		try {
+			em = getEntityManager();
+			
+			Consultas consulta = em.find(Consultas.class, id);
+			
+			if (consulta != null) {
+				em.getTransaction().begin();
+				em.remove(consulta);
+				em.getTransaction().commit();
+			}
+			
+		} finally {
+			if (em != null) {
+				em.close();
+			}
+		}
+	}
 
 	/*
 	// BUSCAR UNO: busca un artista por su id.

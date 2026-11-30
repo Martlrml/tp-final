@@ -32,15 +32,13 @@ public class SvCrearConsulta extends HttpServlet {
 			String modelo = request.getParameter("modelo");
 			String descripcion = request.getParameter("descripcion");
 
-			// El JSP no envía fechaNacimiento.
-			// Se usa la fecha actual para cumplir la validación de la lógica.
 			Cliente cliente = new Cliente(nombre, telefono);
 
 			Consultas consulta = new Consultas(modelo, descripcion, cliente);
 			
 			controladora.crearConsultas(cliente, consulta);
 
-			response.sendRedirect(request.getContextPath() + "/index.html");
+			response.sendRedirect(request.getContextPath() + "/nueva-consulta.html");
 
 		}
 		catch (Exception e) {
@@ -48,7 +46,7 @@ public class SvCrearConsulta extends HttpServlet {
 
 		    msg = URLEncoder.encode(msg, StandardCharsets.UTF_8);
 
-		    response.sendRedirect(request.getContextPath() + "/index.html?error=" + msg);
+		    response.sendRedirect(request.getContextPath() + "/nueva-consulta.html?error=" + msg);
 		}
 	}
 }
