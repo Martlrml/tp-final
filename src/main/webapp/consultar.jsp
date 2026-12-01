@@ -109,6 +109,7 @@
 				%>
 				<form action="SvEditarConsulta" method="get">
 					<input type="hidden" name="id" value="<%=c.getID_Consulta()%>">
+					<input type="hidden" name="telefono" value="<%= request.getParameter("telefono") %>">
 					<button class="boton editar" type="submit">Editar consulta</button>
 				</form>
 				<%
@@ -131,7 +132,7 @@
 
 	</main>
 
-	<script src="js/animaciones.js"></script>
+	<script src="Js/Animaciones.js"></script>
 
 </body>
 </html>

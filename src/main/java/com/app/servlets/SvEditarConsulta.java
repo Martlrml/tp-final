@@ -63,6 +63,7 @@ public class SvEditarConsulta extends HttpServlet {
 
 		try {
 			int id = Integer.parseInt(request.getParameter("id"));
+			String telefono = URLEncoder.encode(request.getParameter("telefono"), StandardCharsets.UTF_8);
 			String modelo = request.getParameter("modelo");
 			String descripcion = request.getParameter("descripcion");
 
@@ -85,7 +86,7 @@ public class SvEditarConsulta extends HttpServlet {
 			// Validar y guardar los cambios.
 			controladora.EditarConsulta(consulta);
 
-			response.sendRedirect(request.getContextPath() + "/SvListarConsulta");
+			response.sendRedirect(request.getContextPath() + "/SvListarConsulta?telefono=" + telefono);
 
 		} catch (NumberFormatException e) {
 			String msg = URLEncoder.encode("El ID debe ser números.", StandardCharsets.UTF_8);

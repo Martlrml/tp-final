@@ -56,6 +56,9 @@ Consultas c = (Consultas) request.getAttribute("consulta");
 
 				<input type="hidden" name="id" value="<%=c.getID_Consulta()%>">
 
+				<input type="hidden" name="telefono"
+					value="<%=request.getParameter("telefono")%>">
+
 				<div class="grupo-campo">
 					<label for="modelo">Modelo del celular</label> <input type="text"
 						id="modelo" name="modelo" value="<%=c.getModelo_Celular()%>"
